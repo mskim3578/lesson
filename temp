@@ -15,6 +15,8 @@ setpoint=[
           'chA_VIR_Heater_Temp'  #Temp  
           ]
 
+  # 컬럼명 수정
+    df_t.columns=['WaferNo', 'rep_Si2H6', 'rep_N2O', 'rep_TN2', 'rep_Pressure', 'rep_Power', 'rep_Temp','flow_Si2H6', 'flow_N2O', 'flow_TN2', 'flow_Pressure', 'flow_Power', 'flow_Temp']
 
 
 
