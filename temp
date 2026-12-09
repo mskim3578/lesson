@@ -1,3 +1,15 @@
+
+'''
+pip install scipy
+pip install seaborn
+pip install scikit-learn
+pip install statsmodels
+pip install openpyxl
+pip install mcolors
+'''
+
+
+
 setpoint=[
     'chA_VIR_Recipe_Name', # Recipe_Name    문자형식이고 시계열시 순서가 1 ~ 18이 아님 2,3,4,5,     18, 1 ?
     'chA_AO_mfc2_setpoint_Si2H6', # 가스유랑 Si2H6    시투에이치식스  다이 실란
