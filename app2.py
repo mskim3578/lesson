@@ -42,7 +42,7 @@ st.set_page_config(page_title='letuin', layout='wide')
 
 
 def main() :
-    menus = ["1.(EDA) 데이터 탐색", "2. anova_pro", "3. menu3"]
+    menus = ["1.(EDA) 데이터 탐색", "2. anova_pro", "3. cpk", "4. OLS"]
     menu=st.sidebar.radio("렛유인", menus)
     
     if menu == menus[0]:
@@ -52,13 +52,35 @@ def main() :
         st.dataframe(df_waf)
         st.dataframe(df_recipe)
         
-        
-        
-        
-        
     elif menu == menus[1]:
         st.markdown(menu)
         st.dataframe(pj2.anova_pro(df_waf, 'Prerun1'))
+    elif menu == menus[2]:
+        st.markdown(menu)
+        st.dataframe(pj2.cpk_pro(df_recipe, 0.03))
+    elif menu == menus[3]:
+        st.markdown(menu)
+        
+        sel_target=['waf_cmean','waf_mean', 'waf_uniformity']
+        chk_target = st.radio("target을 선택하세요:", sel_target, horizontal=True,index=0)
+        chk_run = st.radio("recipe와 flow를  선택하세요:", ['recipe', 'flow'], 
+                           horizontal=True,index=0)
+        
+        
+        cols_recipe=df_recipe.columns[1:7].tolist()+[chk_target]
+        cols_flow = df_recipe.columns[7:13].tolist()+[chk_target]
+        
+        if chk_run == 'recipe' :
+            cols=cols_recipe
+        else :
+            cols=cols_flow
+        cols= ['WaferNo']+cols 
+        
+        
+        
+        summary, df_result = pj2.OLS_pro(df_recipe[cols], chk_target)
+        st.dataframe(df_result)
+        st.write(summary)
         
         
         
